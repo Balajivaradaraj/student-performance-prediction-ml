@@ -1,0 +1,800 @@
+{
+  "dataset": {
+    "name": "UCI Student Performance \u2014 Mathematics",
+    "records": 395,
+    "train": 316,
+    "test": 79,
+    "source": "https://doi.org/10.24432/C5TG7T",
+    "grade_distribution": [
+      {
+        "grade": 0,
+        "count": 38
+      },
+      {
+        "grade": 1,
+        "count": 0
+      },
+      {
+        "grade": 2,
+        "count": 0
+      },
+      {
+        "grade": 3,
+        "count": 0
+      },
+      {
+        "grade": 4,
+        "count": 1
+      },
+      {
+        "grade": 5,
+        "count": 7
+      },
+      {
+        "grade": 6,
+        "count": 15
+      },
+      {
+        "grade": 7,
+        "count": 9
+      },
+      {
+        "grade": 8,
+        "count": 32
+      },
+      {
+        "grade": 9,
+        "count": 28
+      },
+      {
+        "grade": 10,
+        "count": 56
+      },
+      {
+        "grade": 11,
+        "count": 47
+      },
+      {
+        "grade": 12,
+        "count": 31
+      },
+      {
+        "grade": 13,
+        "count": 31
+      },
+      {
+        "grade": 14,
+        "count": 27
+      },
+      {
+        "grade": 15,
+        "count": 33
+      },
+      {
+        "grade": 16,
+        "count": 16
+      },
+      {
+        "grade": 17,
+        "count": 6
+      },
+      {
+        "grade": 18,
+        "count": 12
+      },
+      {
+        "grade": 19,
+        "count": 5
+      },
+      {
+        "grade": 20,
+        "count": 1
+      }
+    ]
+  },
+  "seed": 42,
+  "cv_folds": 5,
+  "sklearn_version": "1.8.0",
+  "modes": {
+    "early": {
+      "model": "Ridge regression",
+      "comparison": [
+        {
+          "model": "Ridge regression",
+          "cv_mae": 3.226,
+          "cv_std": 0.543
+        },
+        {
+          "model": "Gradient boosting",
+          "cv_mae": 3.33,
+          "cv_std": 0.493
+        },
+        {
+          "model": "Random forest",
+          "cv_mae": 3.427,
+          "cv_std": 0.485
+        }
+      ],
+      "test": {
+        "mae": 3.768,
+        "rmse": 4.611,
+        "r2": -0.037,
+        "within_2": 27.8
+      },
+      "baseline": {
+        "mae": 3.62,
+        "rmse": 4.534,
+        "r2": -0.003,
+        "within_2": 39.2
+      },
+      "scatter": [
+        {
+          "actual": 10,
+          "predicted": 2.39
+        },
+        {
+          "actual": 12,
+          "predicted": 10.05
+        },
+        {
+          "actual": 5,
+          "predicted": 8.66
+        },
+        {
+          "actual": 10,
+          "predicted": 12.28
+        },
+        {
+          "actual": 9,
+          "predicted": 6.19
+        },
+        {
+          "actual": 13,
+          "predicted": 11.4
+        },
+        {
+          "actual": 18,
+          "predicted": 10.33
+        },
+        {
+          "actual": 6,
+          "predicted": 11.4
+        },
+        {
+          "actual": 0,
+          "predicted": 10.87
+        },
+        {
+          "actual": 14,
+          "predicted": 8.91
+        },
+        {
+          "actual": 15,
+          "predicted": 11.18
+        },
+        {
+          "actual": 7,
+          "predicted": 11.39
+        },
+        {
+          "actual": 15,
+          "predicted": 11.38
+        },
+        {
+          "actual": 10,
+          "predicted": 10.84
+        },
+        {
+          "actual": 14,
+          "predicted": 11.44
+        },
+        {
+          "actual": 8,
+          "predicted": 10.65
+        },
+        {
+          "actual": 8,
+          "predicted": 12.81
+        },
+        {
+          "actual": 11,
+          "predicted": 10.29
+        },
+        {
+          "actual": 15,
+          "predicted": 12.17
+        },
+        {
+          "actual": 0,
+          "predicted": 11.04
+        },
+        {
+          "actual": 14,
+          "predicted": 10.35
+        },
+        {
+          "actual": 16,
+          "predicted": 11.14
+        },
+        {
+          "actual": 16,
+          "predicted": 12.81
+        },
+        {
+          "actual": 6,
+          "predicted": 10.02
+        },
+        {
+          "actual": 0,
+          "predicted": 11.07
+        },
+        {
+          "actual": 19,
+          "predicted": 11.45
+        },
+        {
+          "actual": 11,
+          "predicted": 13.84
+        },
+        {
+          "actual": 12,
+          "predicted": 11.44
+        },
+        {
+          "actual": 17,
+          "predicted": 10.85
+        },
+        {
+          "actual": 10,
+          "predicted": 12.16
+        },
+        {
+          "actual": 8,
+          "predicted": 8.68
+        },
+        {
+          "actual": 10,
+          "predicted": 11.56
+        },
+        {
+          "actual": 15,
+          "predicted": 12.22
+        },
+        {
+          "actual": 13,
+          "predicted": 10.87
+        },
+        {
+          "actual": 8,
+          "predicted": 12.22
+        },
+        {
+          "actual": 5,
+          "predicted": 8.67
+        },
+        {
+          "actual": 0,
+          "predicted": 5.11
+        },
+        {
+          "actual": 15,
+          "predicted": 9.22
+        },
+        {
+          "actual": 14,
+          "predicted": 9.81
+        },
+        {
+          "actual": 8,
+          "predicted": 6.79
+        },
+        {
+          "actual": 5,
+          "predicted": 5.94
+        },
+        {
+          "actual": 11,
+          "predicted": 11.71
+        },
+        {
+          "actual": 14,
+          "predicted": 11.92
+        },
+        {
+          "actual": 9,
+          "predicted": 5.11
+        },
+        {
+          "actual": 15,
+          "predicted": 9.72
+        },
+        {
+          "actual": 10,
+          "predicted": 10.87
+        },
+        {
+          "actual": 11,
+          "predicted": 10.86
+        },
+        {
+          "actual": 13,
+          "predicted": 8.13
+        },
+        {
+          "actual": 13,
+          "predicted": 11.29
+        },
+        {
+          "actual": 16,
+          "predicted": 11.45
+        },
+        {
+          "actual": 13,
+          "predicted": 9.03
+        },
+        {
+          "actual": 15,
+          "predicted": 11.18
+        },
+        {
+          "actual": 12,
+          "predicted": 11.71
+        },
+        {
+          "actual": 10,
+          "predicted": 12.28
+        },
+        {
+          "actual": 6,
+          "predicted": 10.05
+        },
+        {
+          "actual": 12,
+          "predicted": 10.35
+        },
+        {
+          "actual": 11,
+          "predicted": 12.81
+        },
+        {
+          "actual": 0,
+          "predicted": 11.71
+        },
+        {
+          "actual": 16,
+          "predicted": 11.44
+        },
+        {
+          "actual": 17,
+          "predicted": 10.03
+        },
+        {
+          "actual": 14,
+          "predicted": 11.36
+        },
+        {
+          "actual": 10,
+          "predicted": 9.82
+        },
+        {
+          "actual": 10,
+          "predicted": 1.48
+        },
+        {
+          "actual": 6,
+          "predicted": 11.44
+        },
+        {
+          "actual": 9,
+          "predicted": 5.61
+        },
+        {
+          "actual": 17,
+          "predicted": 9.22
+        },
+        {
+          "actual": 8,
+          "predicted": 7.31
+        },
+        {
+          "actual": 10,
+          "predicted": 11.14
+        },
+        {
+          "actual": 9,
+          "predicted": 11.7
+        },
+        {
+          "actual": 15,
+          "predicted": 11.18
+        },
+        {
+          "actual": 6,
+          "predicted": 10.66
+        },
+        {
+          "actual": 10,
+          "predicted": 10.33
+        },
+        {
+          "actual": 15,
+          "predicted": 11.18
+        },
+        {
+          "actual": 19,
+          "predicted": 10.92
+        },
+        {
+          "actual": 12,
+          "predicted": 10.54
+        },
+        {
+          "actual": 6,
+          "predicted": 11.71
+        },
+        {
+          "actual": 9,
+          "predicted": 11.44
+        },
+        {
+          "actual": 15,
+          "predicted": 11.7
+        },
+        {
+          "actual": 5,
+          "predicted": 3.21
+        }
+      ]
+    },
+    "grades": {
+      "model": "Gradient boosting",
+      "comparison": [
+        {
+          "model": "Gradient boosting",
+          "cv_mae": 1.072,
+          "cv_std": 0.245
+        },
+        {
+          "model": "Ridge regression",
+          "cv_mae": 1.18,
+          "cv_std": 0.266
+        },
+        {
+          "model": "Random forest",
+          "cv_mae": 1.214,
+          "cv_std": 0.249
+        }
+      ],
+      "test": {
+        "mae": 1.287,
+        "rmse": 2.27,
+        "r2": 0.749,
+        "within_2": 81.0
+      },
+      "baseline": {
+        "mae": 3.62,
+        "rmse": 4.534,
+        "r2": -0.003,
+        "within_2": 39.2
+      },
+      "scatter": [
+        {
+          "actual": 10,
+          "predicted": 7.48
+        },
+        {
+          "actual": 12,
+          "predicted": 12.22
+        },
+        {
+          "actual": 5,
+          "predicted": 2.64
+        },
+        {
+          "actual": 10,
+          "predicted": 8.93
+        },
+        {
+          "actual": 9,
+          "predicted": 8.97
+        },
+        {
+          "actual": 13,
+          "predicted": 13.1
+        },
+        {
+          "actual": 18,
+          "predicted": 18.94
+        },
+        {
+          "actual": 6,
+          "predicted": 7.19
+        },
+        {
+          "actual": 0,
+          "predicted": 8.25
+        },
+        {
+          "actual": 14,
+          "predicted": 12.77
+        },
+        {
+          "actual": 15,
+          "predicted": 15.19
+        },
+        {
+          "actual": 7,
+          "predicted": 6.7
+        },
+        {
+          "actual": 15,
+          "predicted": 14.2
+        },
+        {
+          "actual": 10,
+          "predicted": 11.83
+        },
+        {
+          "actual": 14,
+          "predicted": 14.05
+        },
+        {
+          "actual": 8,
+          "predicted": 8.32
+        },
+        {
+          "actual": 8,
+          "predicted": 7.07
+        },
+        {
+          "actual": 11,
+          "predicted": 11.02
+        },
+        {
+          "actual": 15,
+          "predicted": 15.57
+        },
+        {
+          "actual": 0,
+          "predicted": 9.02
+        },
+        {
+          "actual": 14,
+          "predicted": 14.35
+        },
+        {
+          "actual": 16,
+          "predicted": 15.71
+        },
+        {
+          "actual": 16,
+          "predicted": 15.18
+        },
+        {
+          "actual": 6,
+          "predicted": 6.06
+        },
+        {
+          "actual": 0,
+          "predicted": 8.84
+        },
+        {
+          "actual": 19,
+          "predicted": 18.7
+        },
+        {
+          "actual": 11,
+          "predicted": 10.9
+        },
+        {
+          "actual": 12,
+          "predicted": 9.93
+        },
+        {
+          "actual": 17,
+          "predicted": 17.81
+        },
+        {
+          "actual": 10,
+          "predicted": 10.78
+        },
+        {
+          "actual": 8,
+          "predicted": 8.97
+        },
+        {
+          "actual": 10,
+          "predicted": 8.55
+        },
+        {
+          "actual": 15,
+          "predicted": 15.45
+        },
+        {
+          "actual": 13,
+          "predicted": 12.92
+        },
+        {
+          "actual": 8,
+          "predicted": 6.74
+        },
+        {
+          "actual": 5,
+          "predicted": 1.13
+        },
+        {
+          "actual": 0,
+          "predicted": 0.03
+        },
+        {
+          "actual": 15,
+          "predicted": 15.25
+        },
+        {
+          "actual": 14,
+          "predicted": 11.93
+        },
+        {
+          "actual": 8,
+          "predicted": 8.6
+        },
+        {
+          "actual": 5,
+          "predicted": 4.74
+        },
+        {
+          "actual": 11,
+          "predicted": 10.93
+        },
+        {
+          "actual": 14,
+          "predicted": 14.39
+        },
+        {
+          "actual": 9,
+          "predicted": 8.84
+        },
+        {
+          "actual": 15,
+          "predicted": 15.44
+        },
+        {
+          "actual": 10,
+          "predicted": 10.06
+        },
+        {
+          "actual": 11,
+          "predicted": 11.95
+        },
+        {
+          "actual": 13,
+          "predicted": 14.08
+        },
+        {
+          "actual": 13,
+          "predicted": 12.92
+        },
+        {
+          "actual": 16,
+          "predicted": 15.52
+        },
+        {
+          "actual": 13,
+          "predicted": 13.26
+        },
+        {
+          "actual": 15,
+          "predicted": 15.19
+        },
+        {
+          "actual": 12,
+          "predicted": 10.93
+        },
+        {
+          "actual": 10,
+          "predicted": 8.93
+        },
+        {
+          "actual": 6,
+          "predicted": 2.84
+        },
+        {
+          "actual": 12,
+          "predicted": 12.99
+        },
+        {
+          "actual": 11,
+          "predicted": 10.34
+        },
+        {
+          "actual": 0,
+          "predicted": 6.92
+        },
+        {
+          "actual": 16,
+          "predicted": 15.11
+        },
+        {
+          "actual": 17,
+          "predicted": 15.89
+        },
+        {
+          "actual": 14,
+          "predicted": 12.8
+        },
+        {
+          "actual": 10,
+          "predicted": 9.18
+        },
+        {
+          "actual": 10,
+          "predicted": 7.47
+        },
+        {
+          "actual": 6,
+          "predicted": 2.66
+        },
+        {
+          "actual": 9,
+          "predicted": 6.18
+        },
+        {
+          "actual": 17,
+          "predicted": 17.68
+        },
+        {
+          "actual": 8,
+          "predicted": 8.56
+        },
+        {
+          "actual": 10,
+          "predicted": 10.14
+        },
+        {
+          "actual": 9,
+          "predicted": 9.86
+        },
+        {
+          "actual": 15,
+          "predicted": 15.19
+        },
+        {
+          "actual": 6,
+          "predicted": 8.27
+        },
+        {
+          "actual": 10,
+          "predicted": 10.04
+        },
+        {
+          "actual": 15,
+          "predicted": 13.19
+        },
+        {
+          "actual": 19,
+          "predicted": 18.6
+        },
+        {
+          "actual": 12,
+          "predicted": 11.18
+        },
+        {
+          "actual": 6,
+          "predicted": 5.75
+        },
+        {
+          "actual": 9,
+          "predicted": 9.0
+        },
+        {
+          "actual": 15,
+          "predicted": 14.26
+        },
+        {
+          "actual": 5,
+          "predicted": 0.48
+        }
+      ]
+    }
+  }
+}

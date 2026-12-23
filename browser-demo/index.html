@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>GradeScope — Student Performance Prediction</title>
+  <meta name="description" content="Student performance prediction using real UCI data and trained regression models.">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./model-data.js" defer></script><script src="./browser_model.js" defer></script><script src="./app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#predict"><span class="brand-mark" aria-hidden="true">↗</span><span>GradeScope<small>Student performance ML</small></span></a>
+    <nav aria-label="Main navigation">
+      <button data-page="predict" class="nav-button active"><span aria-hidden="true">▤</span> Predict grades</button>
+      <button data-page="batch" class="nav-button"><span aria-hidden="true">▦</span> Batch predictions</button>
+      <button data-page="analytics" class="nav-button"><span aria-hidden="true">◫</span> Model analytics</button>
+      <button data-page="data" class="nav-button"><span aria-hidden="true">◉</span> Dataset</button>
+    </nav>
+    <div class="sidebar-bottom"><span class="status-dot"></span> <span id="connection">Loading fitted ML models…</span><p>Browser-local model inference</p></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><span class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumb">Predict grades</strong></span><a class="source-link" href="https://doi.org/10.24432/C5TG7T" target="_blank" rel="noopener">UCI source</a></header>
+    <div class="content">
+      <section id="page-predict" class="page">
+        <div class="heading"><div><p class="eyebrow">PREDICTION WORKSPACE</p><h1>Student performance prediction</h1><p>Estimate a final mathematics grade from a student’s academic profile.</p></div><span class="scale-tag">Grade scale &nbsp; 0–20</span></div>
+        <div id="summary-stats" class="stats-grid" aria-live="polite"></div>
+        <div class="predict-grid">
+          <article class="panel">
+            <div class="panel-head"><div><h2>Student profile</h2><p>Choose a prediction mode and enter the available information.</p></div></div>
+            <div class="mode-control" id="predict-modes" role="group" aria-label="Prediction mode"><button data-mode="early">Study profile</button><button data-mode="grades" class="selected">With previous grades</button></div>
+            <form id="predict-form">
+              <p id="mode-note" class="notice"></p>
+              <div class="fields" id="input-fields"></div>
+              <div id="predict-error" class="error" hidden role="alert"></div>
+              <div class="actions"><button type="submit" class="primary" id="predict-btn">Predict final grade </button><button type="button" class="secondary" id="reset-btn">Reset</button></div>
+            </form>
+          </article>
+          <article class="panel result-panel">
+            <div class="panel-head"><div><h2>Predicted outcome</h2><p>Model estimate, not an assigned grade.</p></div><span id="result-label" class="pill">Ready</span></div>
+            <div id="empty-result" class="empty-state"><div class="empty-icon" aria-hidden="true">↗</div><h3>Ready to estimate</h3><p>Submit a student profile to see an estimated final grade and the model’s observed error.</p></div>
+            <div id="prediction-result" hidden aria-live="polite">
+              <div class="score-area"><span class="muted">ESTIMATED FINAL GRADE</span><div class="score"><span id="predicted-grade">—</span><small> / 20</small></div>
+                <div class="score-track" role="progressbar" aria-label="Estimated grade" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0"><div id="score-fill"></div></div>
+                <div class="track-labels"><span>0</span><span>10</span><span>20</span></div>
+              </div>
+              <div class="result-info"><div><span>Regression model</span><strong id="result-model"></strong></div><div><span>Mean absolute test error</span><strong id="result-error"></strong></div></div>
+              <div class="notice"><strong>How to read this result</strong><p>Mean absolute error is the average model error on held-out records, not a guaranteed range for this student. Predictions are estimates only.</p></div>
+              <button id="download-result" class="secondary full">Download prediction CSV</button>
+            </div>
+          </article>
+        </div>
+        <div class="footnote">For exploration and academic projects only. Never use this model for admissions, grading, placement, or other consequential decisions about students.</div>
+      </section>
+      <section id="page-batch" class="page" hidden>
+        <div class="heading"><div><p class="eyebrow">PREDICTION WORKSPACE</p><h1>Batch predictions</h1><p>Score multiple anonymous student profiles from one CSV.</p></div><span class="scale-tag">Up to 500 records</span></div>
+        <article class="panel batch-panel">
+          <h2>Upload student profiles</h2><p class="muted">Select a mode and use its template to format your data. Do not upload student names or identifiers.</p>
+          <div class="mode-control" id="batch-modes" role="group" aria-label="Batch prediction mode"><button data-mode="early">Study profile</button><button data-mode="grades" class="selected">With previous grades</button></div>
+          <a id="sample-link" class="sample-link" href="./sample-grades.csv" download>↓ Download example CSV</a>
+          <form id="batch-form"><label for="batch-file" class="upload-zone"><span class="empty-icon">↑</span><strong id="file-label">Choose a CSV file</strong><span>UTF-8 CSV · maximum 512 KB</span><input type="file" id="batch-file" accept=".csv,text/csv" required></label><div class="error" id="batch-error" hidden role="alert"></div><button class="primary" id="batch-btn" type="submit">Run batch prediction</button></form>
+        </article>
+        <article id="batch-results" class="panel" hidden><div class="panel-head"><div><h2>Prediction results</h2><p id="batch-summary"></p></div><button id="download-batch" class="secondary">Download CSV</button></div><div class="table-wrap"><table id="batch-table"></table></div></article>
+      </section>
+      <section id="page-analytics" class="page" hidden>
+        <div class="heading"><div><p class="eyebrow">MODEL EVALUATION</p><h1>Model analytics</h1><p>Measured results from a held-out test set, not training accuracy.</p></div></div>
+        <div class="mode-control analytics-control" id="analytics-modes" role="group" aria-label="Analytics prediction mode"><button data-mode="early">Study profile</button><button data-mode="grades" class="selected">With previous grades</button></div>
+        <div id="analytics-stats" class="stats-grid"></div>
+        <div class="analytics-grid"><article class="panel"><h2>Model comparison</h2><p class="muted">5-fold cross-validation MAE · lower is better</p><div id="model-bars"></div><p id="baseline-note" class="notice"></p></article><article class="panel"><h2>Actual vs. predicted grade</h2><p class="muted">Each point represents one held-out record.</p><canvas id="scatter-chart" aria-label="Scatter chart of actual and predicted grades" role="img"></canvas><div class="chart-legend"><span><i></i> Model prediction</span><span><i class="dashed"></i> Perfect prediction</span></div></article></div>
+        <article class="panel"><h2>Evaluation method</h2><div class="method-grid"><div><strong>80/20 split</strong><p>316 training records and 79 untouched test records, fixed random seed 42.</p></div><div><strong>5-fold cross-validation</strong><p>Three regression algorithms compared using training data only; lowest average MAE wins.</p></div><div><strong>Independent test</strong><p>The chosen pipeline is refit on training data and evaluated against a median-grade baseline.</p></div></div><p class="notice">R² can be negative when a model performs worse than predicting the test-set mean. The small data size and geography limit generalization.</p></article>
+      </section>
+      <section id="page-data" class="page" hidden>
+        <div class="heading"><div><p class="eyebrow">DATA DOCUMENTATION</p><h1>Understand the dataset</h1><p>Real, historical student performance data from two Portuguese secondary schools.</p></div></div>
+        <div class="stats-grid" id="data-stats"></div>
+        <article class="panel"><div class="panel-head"><div><h2>Final grade distribution</h2><p>All 395 mathematics course records</p></div><a class="source-link" href="https://archive.ics.uci.edu/dataset/320/student-performance" target="_blank" rel="noopener">Dataset</a></div><canvas id="distribution-chart" aria-label="Bar chart of final grade counts" role="img"></canvas></article>
+        <article class="panel"><h2>Input features and target</h2><div class="table-wrap"><table><thead><tr><th>Feature</th><th>Meaning</th><th>Used in</th></tr></thead><tbody id="feature-table"></tbody></table></div><p class="notice">The project excludes demographic characteristics and cumulative absences. G1 and G2 are only valid when those period grades are genuinely known. Study profile information in this historical dataset was not documented as a prospective early-term collection, so this mode is exploratory.</p><p class="muted">Source: Cortez, P. (2008). Student Performance [Dataset]. UCI Machine Learning Repository. CC BY 4.0.</p></article>
+      </section>
+    </div>
+    <footer>GradeScope · Student Performance Prediction System (ML)</footer>
+  </main>
+</body>
+</html>
